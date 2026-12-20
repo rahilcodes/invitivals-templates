@@ -1,0 +1,24 @@
+# Invitivals Templates — Privacy & Size Exclusions
+
+# Private client archive & huge backup zip (never push to Git)
+Invitivals Clients all created templates/
+*.zip
+
+# Local QA screenshot archives (large PNGs; not needed for editing templates)
+**/research/
+**/screenshots/
+
+# Secrets, server-side admin dashboards & client data
+*.secret.php
+**/admin/
+.env
+.env.*
+clients/
+dist/
+
+# Dependencies & OS noise
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,232 @@
+/* =========================================================================
+   MOONLIT PLATINUM v2 — PHYSICAL MOTION & KINETIC PROPS CHOREOGRAPHY
+   60fps GPU-composited animations using independent transform/rotate/scale
+   channels so GSAP ScrollTrigger scrub & CSS ambience never clash.
+   ========================================================================= */
+
+@property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+/* 1. Seal Halo & Shatter */
+@keyframes sealHaloExpand {
+  0%, 100% { transform: scale(0.95); opacity: 0.68; }
+  50% { transform: scale(1.16); opacity: 0.14; }
+}
+@keyframes sealBreakOut {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+  38% { transform: scale(1.16) rotate(7deg); opacity: 1; filter: brightness(1.65); }
+  100% { transform: scale(1.6) rotate(-14deg); opacity: 0; filter: brightness(2.2) blur(6px); }
+}
+
+/* 2. Moonlight Spill & Volumetric Rays */
+@keyframes moonlightSpill {
+  0% { opacity: 0; transform: scaleX(0.08) scaleY(0.92); }
+  35% { opacity: 0.95; transform: scaleX(1.15) scaleY(1.06); }
+  100% { opacity: 0; transform: scaleX(1.9) scaleY(1.18); }
+}
+@keyframes rayDrift {
+  0%, 100% { opacity: 0.2; transform: translate3d(-2%, 0, 0) skewX(-14deg); }
+  50% { opacity: 0.38; transform: translate3d(2%, 0, 0) skewX(-10deg); }
+}
+
+/* 3. Practical Candle Flame Flicker & Chime Lantern Swing */
+@keyframes candleFlicker {
+  0%, 100% { opacity: 0.62; transform: translate(-50%, -50%) scale(0.92, 0.96); }
+  24% { opacity: 0.92; transform: translate(-50%, -52%) scale(1.06, 1.12); }
+  48% { opacity: 0.72; transform: translate(-49%, -49%) scale(0.98, 1.02); }
+  74% { opacity: 1.0; transform: translate(-51%, -51%) scale(1.08, 1.15); }
+}
+@keyframes lanternIdleSway {
+  0%, 100% { rotate: -2.2deg; }
+  50% { rotate: 2.2deg; }
+}
+@keyframes lanternChimeSwing {
+  0% { rotate: 0deg; }
+  14% { rotate: -13deg; }
+  30% { rotate: 11deg; }
+  46% { rotate: -8deg; }
+  62% { rotate: 5deg; }
+  78% { rotate: -3deg; }
+  90% { rotate: 1.2deg; }
+  100% { rotate: 0deg; }
+}
+@keyframes chimeRipple {
+  0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; }
+}
+
+/* 4. Chandelier, Jhumar & Botanical Sway (independent `rotate` channel) */
+@keyframes chandelierSway {
+  0%, 100% { rotate: -1.4deg; }
+  50% { rotate: 1.4deg; }
+}
+@keyframes jhumarSway {
+  0%, 100% { rotate: -2.4deg; }
+  50% { rotate: 2.4deg; }
+}
+@keyframes swagBreath {
+  0%, 100% { rotate: -0.55deg; }
+  50% { rotate: 0.55deg; }
+}
+@keyframes branchBreathL {
+  0%, 100% { rotate: -1.2deg; }
+  50% { rotate: 1.1deg; }
+}
+@keyframes branchBreathR {
+  0%, 100% { rotate: 1.2deg; }
+  50% { rotate: -1.1deg; }
+}
+
+/* 5. Calligraphic Ink-Mask Wipe + Traveling Sparkle Tip (imperial-mughal craft!) */
+@keyframes inkWipe {
+  0% { --p: 0%; opacity: 0.2; }
+  100% { --p: 120%; opacity: 1; }
+}
+@keyframes penSparkTravel {
+  0% { left: 4%; opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  12% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(35deg); }
+  84% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.95) rotate(160deg); }
+  100% { left: 96%; opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(220deg); }
+}
+
+/* 6. Metallic Silver Foil Glint */
+@keyframes glintSweep {
+  0%, 52% { transform: translateX(-160%) skewX(-22deg); }
+  100% { transform: translateX(340%) skewX(-22deg); }
+}
+@keyframes foilGradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* 7. Water Ripple Caustics & Star Twinkle */
+@keyframes poolShimmer {
+  0%, 100% { opacity: 0.34; transform: scaleX(0.95) translateY(0); }
+  50% { opacity: 0.68; transform: scaleX(1.06) translateY(-2px); }
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+@keyframes ringSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 8. Articulated 3-Piece Ice-Silver Butterfly Wings */
+@keyframes wingFlapLeft {
+  0%, 100% { transform: perspective(280px) rotateY(8deg); }
+  50% { transform: perspective(280px) rotateY(66deg); }
+}
+@keyframes wingFlapRight {
+  0%, 100% { transform: perspective(280px) rotateY(-8deg); }
+  50% { transform: perspective(280px) rotateY(-66deg); }
+}
+
+/* 9. Countdown Flip Tick, Seal Stamp Slam & Audio EQ */
+@keyframes flipFlapIn {
+  0% { transform: perspective(500px) rotateX(-68deg); opacity: 0.45; }
+  68% { transform: perspective(500px) rotateX(6deg); opacity: 1; }
+  100% { transform: perspective(500px) rotateX(0deg); opacity: 1; }
+}
+@keyframes waxStampSlam {
+  0% { transform: scale(2.4) rotate(-22deg); opacity: 0; }
+  55% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+  78% { transform: scale(1.04) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-7deg); opacity: 1; }
+}
+@keyframes eqPulse {
+  0%, 100% { height: 4px; }
+  50% { height: 15px; }
+}
+@keyframes cueFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* 10. Hanging Polaroid Gentle Breeze Sway */
+@keyframes polaroidSway {
+  0%, 100% { rotate: var(--base-rot, -2deg); }
+  50% { rotate: calc(var(--base-rot, -2deg) + 2.4deg); }
+}
+
+/* 11. v3 Walk-Through Room Dolly Push & Scroll Paper Curl Sheen */
+@keyframes openerDollyThrough {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.62); }
+}
+@keyframes scrollSealPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 14px 28px rgba(10, 22, 44, 0.34)); }
+  50% { transform: translate(-50%, -50%) scale(1.055); filter: drop-shadow(0 18px 36px rgba(20, 44, 86, 0.46)); }
+}
+@keyframes folioPaperOpen {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-168deg); }
+}
+@keyframes folioInnerSweep {
+  0% { opacity: 0.45; transform: translateX(0%); }
+  100% { opacity: 0; transform: translateX(55%); }
+}
+
+/* 12. v4 Luxury Ambient Glows, Bulbs & Interactive Tap Ripple */
+@keyframes bulbPulse {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 1; }
+}
+@keyframes medallionRimGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(210, 228, 255, 0.24), inset 0 0 12px rgba(255, 255, 255, 0.14); }
+  50% { box-shadow: 0 0 38px rgba(226, 240, 255, 0.52), inset 0 0 22px rgba(255, 255, 255, 0.3); }
+}
+@keyframes chandelierBloom {
+  0%, 100% { filter: drop-shadow(0 18px 34px rgba(2, 8, 22, 0.55)) drop-shadow(0 0 16px rgba(255, 238, 198, 0.28)); }
+  50% { filter: drop-shadow(0 18px 34px rgba(2, 8, 22, 0.55)) drop-shadow(0 0 30px rgba(255, 240, 204, 0.52)); }
+}
+@keyframes tapGlowRipple {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+}
+@keyframes scrollActivePulse {
+  0%, 100% { box-shadow: 0 12px 26px rgba(2, 6, 18, 0.48), 0 0 0 0 rgba(226, 238, 255, 0.42); }
+  50% { box-shadow: 0 12px 26px rgba(2, 6, 18, 0.48), 0 0 0 7px rgba(226, 238, 255, 0); }
+}
+
+/* Ink-mask calligraphic reveal class (triggered when parent enters) */
+.ink-write {
+  position: relative;
+  display: inline-block;
+  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--p) - 18%), transparent var(--p));
+  mask-image: linear-gradient(100deg, #000 calc(var(--p) - 18%), transparent var(--p));
+  --p: 120%;
+}
+body.is-entered .ink-write.is-writing {
+  --p: 0%;
+  animation: inkWipe 2.1s cubic-bezier(0.22, 1, 0.36, 1) var(--ink-delay, 0.35s) forwards;
+}
+.pen-spark {
+  position: absolute;
+  top: 52%; left: 0;
+  width: 34px; height: 34px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  background:
+    radial-gradient(closest-side, #fff 0%, rgba(220, 236, 255, 0.92) 22%, transparent 72%),
+    conic-gradient(from 0deg, transparent 0 40deg, rgba(255, 255, 255, 0.9) 45deg, transparent 50deg 130deg, rgba(255, 255, 255, 0.9) 135deg, transparent 140deg 220deg, rgba(255, 255, 255, 0.9) 225deg, transparent 230deg 310deg, rgba(255, 255, 255, 0.9) 315deg, transparent 320deg);
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 18%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 18%, transparent 100%);
+}
+body.is-entered .ink-write.is-writing + .pen-spark {
+  animation: penSparkTravel 1.85s cubic-bezier(0.22, 1, 0.36, 1) var(--ink-delay, 0.35s) both;
+}
+
+/* User-Controlled Ambient Motion Pause (via Menu Drawer -> Ambient Petals & Motion: On/Off)
+   NOTE: OS-level prefers-reduced-motion previously hid all petals/butterflies and snapped
+   every doorway/scroll/folio animation to 0.01ms on Windows battery-saver/reduced-animation
+   setups; guests can pause all ambient motion explicitly with one tap in Menu. */
+body.motion-paused .butterfly-layer,
+body.motion-paused #ambient-canvas { opacity: 0; transition: opacity 0.35s ease; }
+body.motion-paused *,
+body.motion-paused *::before,
+body.motion-paused *::after {
+  animation-play-state: paused !important;
+}
