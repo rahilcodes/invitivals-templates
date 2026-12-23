@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ananya &amp; Vihaan — Engagement Invitation</title>
+  <meta name="description" content="Pull the pearl to unveil the engagement celebration of Ananya Sharma &amp; Vihaan Malhotra · 14 February 2027, Udaipur." />
+  <meta name="theme-color" content="#FBF3EE" />
+
+  <!-- Open Graph / WhatsApp Link Preview (set absolute https:// URLs on live deploy) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ananya &amp; Vihaan — Engagement Invitation" />
+  <meta property="og:description" content="Pull the pearl to unveil our engagement celebration · 14 February 2027, Udaipur." />
+  <meta property="og:image" content="assets/decor/palace-garden.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ananya &amp; Vihaan — Engagement Invitation" />
+  <meta name="twitter:description" content="Pull the pearl to unveil our engagement celebration · 14 February 2027, Udaipur." />
+  <meta name="twitter:image" content="assets/decor/palace-garden.webp" />
+
+  <!-- 100% Local WOFF2 Fonts — Zero CDN requests -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/motion.css" />
+</head>
+<body class="cover-locked">
+  <!-- Ambient desktop floral backdrop -->
+  <div class="desk-ambience" aria-hidden="true">
+    <img class="desk-flora desk-flora--bl living-bouquet" src="assets/decor/rose-bouquet.webp" alt="" />
+    <img class="desk-flora desk-flora--tr living-sway-alt" src="assets/decor/rose-spray.webp" alt="" />
+  </div>
+
+  <!-- 60 FPS Living Cinema Canvas (golden sunbeams, bokeh, embers & sparkle bursts) -->
+  <canvas class="cinema-canvas" id="cinema-canvas" aria-hidden="true"></canvas>
+  <div class="portal-flash" id="portal-flash" aria-hidden="true"></div>
+
+  <!-- Ambient edge-lane floating petals & 3-piece butterflies -->
+  <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
+  <div class="butterfly-layer" id="butterfly-layer" aria-hidden="true"></div>
+
+  <!-- STAGE 1: TACTILE "PULL THE PEARL" + 2.8s CINEMATIC PORTAL ZOOM ENTRANCE -->
+  <div class="cover-overlay" id="cover-overlay" role="dialog" aria-modal="true" aria-label="Engagement invitation cover">
+    <div class="cover-stage" id="cover-stage">
+      <!-- Optional real 2-3s MP4/WebM entrance video (activated via invitation-config.js cover.videoSrc) -->
+      <video class="cover-video" id="cover-video" playsinline muted preload="metadata" hidden></video>
+
+      <div class="dappled-shadows" aria-hidden="true"></div>
+
+      <div class="cover-portal-camera" id="cover-portal-camera">
+        <img class="cover-canopy living-sway" src="assets/decor/jasmine-canopy.webp" alt="" aria-hidden="true" />
+        <img class="cover-rose-tr living-sway-alt" src="assets/decor/rose-spray.webp" alt="" aria-hidden="true" />
+        <img class="cover-rose-bl living-bouquet" src="assets/decor/rose-bouquet.webp" alt="" aria-hidden="true" />
+        <div class="cover-dupatta-corner" aria-hidden="true"></div>
+
+        <header class="cover-header" id="cover-header">
+          <p class="cover-emblem-deva" id="cover-emblem-deva">ॐ श्री गणेशाय नमः</p>
+          <div class="cover-ring-icon" id="cover-ring-icon" aria-hidden="true">
+            <svg width="26" height="22" viewBox="0 0 26 22" fill="none">
+              <circle cx="9.5" cy="13.5" r="6" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="16.5" cy="13.5" r="6" stroke="currentColor" stroke-width="1.4" />
+              <path d="M16.5 4.2l1.8 2.2-1.8 1.5-1.8-1.5 1.8-2.2z" fill="#8f2d3f" />
+            </svg>
+          </div>
+          <h1 class="cover-title" id="cover-title">The Engagement</h1>
+          <p class="cover-kicker" id="cover-kicker">AN ENGAGEMENT INVITATION</p>
+        </header>
+
+        <!-- Signature Split Emerald-Gold Peacock Medallion -->
+        <div class="medallion-assembly" id="medallion-assembly">
+          <div class="medallion-glow" aria-hidden="true"></div>
+          <div class="medallion-portal-core" id="medallion-portal-core" aria-hidden="true"></div>
+
+          <!-- Left Split Half -->
+          <div class="medallion-half medallion-half--left" id="medallion-left" aria-hidden="true">
+            <div class="medallion-disc"></div>
+            <svg class="medallion-bezel" viewBox="0 0 200 200" fill="none">
+              <circle cx="100" cy="100" r="95" stroke="#f7e5be" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" />
+              <circle cx="100" cy="100" r="81" stroke="#e5cb94" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" />
+            </svg>
+            <span class="medallion-inner-monogram" data-monogram>A &amp; V</span>
+            <img class="medallion-peacock medallion-peacock--l" src="assets/decor/peacock-left.webp" alt="" />
+            <div class="medallion-seam"></div>
+            <svg class="medallion-center-crest ruby-pulse" viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="22" fill="#d4af64" opacity="0.24" />
+              <circle cx="30" cy="30" r="15" stroke="#f6e6be" stroke-width="1.5" stroke-dasharray="2 4" />
+              <ellipse cx="30" cy="30" rx="8.5" ry="10.5" fill="#9c223c" stroke="#f8e8c3" stroke-width="1.6" />
+              <ellipse cx="27.5" cy="26" rx="2.4" ry="3.2" fill="rgba(255,255,255,0.45)" />
+            </svg>
+          </div>
+
+          <!-- Right Split Half -->
+          <div class="medallion-half medallion-half--right" id="medallion-right" aria-hidden="true">
+            <div class="medallion-disc"></div>
+            <svg class="medallion-bezel" viewBox="0 0 200 200" fill="none">
+              <circle cx="100" cy="100" r="95" stroke="#f7e5be" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" />
+              <circle cx="100" cy="100" r="81" stroke="#e5cb94" stroke-width="1" stroke-dasharray="3 4" opacity="0.7" />
+            </svg>
+            <span class="medallion-inner-monogram" data-monogram>A &amp; V</span>
+            <img class="medallion-peacock medallion-peacock--r" src="assets/decor/peacock-right.webp" alt="" />
+            <div class="medallion-seam"></div>
+            <svg class="medallion-center-crest ruby-pulse" viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="22" fill="#d4af64" opacity="0.24" />
+              <circle cx="30" cy="30" r="15" stroke="#f6e6be" stroke-width="1.5" stroke-dasharray="2 4" />
+              <ellipse cx="30" cy="30" rx="8.5" ry="10.5" fill="#9c223c" stroke="#f8e8c3" stroke-width="1.6" />
+              <ellipse cx="27.5" cy="26" rx="2.4" ry="3.2" fill="rgba(255,255,255,0.45)" />
+            </svg>
+          </div>
+
+          <div class="medallion-sheen" aria-hidden="true"></div>
+
+          <!-- Interactive Draggable / Tappable Hanging Pearl Clasp -->
+          <button class="pearl-pull-btn" id="pearl-pull-btn" type="button" aria-label="Pull or tap the pearl to open the engagement invitation">
+            <span class="pearl-dangle" id="pearl-dangle">
+              <span class="pearl-bail"></span>
+              <span class="pearl-cap"></span>
+              <span class="pearl-orb"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="cover-hint-row" id="cover-hint-row">
+          <span class="cover-hint-line" aria-hidden="true"></span>
+          <span id="cover-pull-prompt">Pull the pearl</span>
+          <span class="cover-hint-line" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <button class="skip-pill" id="skip-cover-btn" type="button">Skip opening</button>
+    </div>
+  </div>
+
+  <!-- MAIN 9:16 INVITATION FOLIO -->
+  <main class="invite-shell" id="invite-main">
+    <!-- STAGE 2: FULL-BLEED LIVING SCENIC HERO -->
+    <section class="hero-section" id="sec-home">
+      <div class="hero-sunray" aria-hidden="true"></div>
+      <img class="hero-canopy living-sway" src="assets/decor/jasmine-canopy.webp" alt="" aria-hidden="true" />
+      <img class="hero-arch-frame" id="hero-arch-frame" src="assets/decor/lotus-arch.webp" alt="" aria-hidden="true" />
+
+      <div class="hero-copy" id="hero-copy">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14 9.5L21.5 12L14 14.5L12 22L10 14.5L2.5 12L10 9.5L12 2Z" fill="currentColor" opacity="0.88" />
+          </svg>
+        </div>
+        <p class="hero-kicker" id="hero-kicker">SAVE THE DATE</p>
+
+        <h2 class="couple-names">
+          <span class="name-primary" id="hero-p1">Ananya</span>
+          <span class="name-amp" id="hero-amp">&amp;</span>
+          <span class="name-script" id="hero-p2">Vihaan</span>
+        </h2>
+
+        <div class="event-divider-row">
+          <span class="rule"></span>
+          <span class="event-divider-label" id="hero-divider-label">Engagement</span>
+          <span class="rule"></span>
+        </div>
+
+        <p class="hero-datetime">
+          <span id="hero-date">14 February 2027</span>
+          <span class="diamond-sep" aria-hidden="true">✦</span>
+          <span id="hero-time">5:00 PM Onwards</span>
+        </p>
+        <p class="hero-venue" id="hero-venue">The Oberoi Udaivilas, Udaipur</p>
+      </div>
+
+      <div class="hero-scene-wrap" id="hero-scene-wrap">
+        <img class="hero-peacock hero-peacock--l living-peacock-l" src="assets/decor/peacock-left.webp" alt="" aria-hidden="true" />
+        <img class="hero-peacock hero-peacock--r living-peacock-r" src="assets/decor/peacock-right.webp" alt="" aria-hidden="true" />
+        <div class="hero-palace-clip">
+          <img class="hero-palace-img living-kenburns" id="hero-palace-img" src="assets/decor/palace-garden.webp" alt="Heritage palace courtyard overlooking a lotus pond" />
+        </div>
+        <div class="water-shimmer" aria-hidden="true"></div>
+
+        <div class="hero-bottom-vignette">
+          <p class="hero-tagline" id="hero-tagline">An evening where forever quietly begins</p>
+          <nav class="hero-actions" aria-label="Quick invitation actions">
+            <a class="hero-action-link" id="hero-directions-link" href="#sec-venue" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 10-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span id="hero-directions-text">Directions</span>
+            </a>
+            <button class="hero-action-link" id="hero-calendar-btn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+              <span id="hero-calendar-text">Save to calendar</span>
+            </button>
+            <a class="hero-action-link" href="#sec-rsvp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+              <span id="hero-rsvp-text">RSVP</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLESSING & FAMILY WELCOME -->
+    <section class="section-band reveal-on-scroll" id="sec-invitation">
+      <img class="sage-swag living-sway" src="assets/decor/sage-white-swag.webp" alt="" aria-hidden="true" />
+      <div class="blessing-card">
+        <div class="dappled-shadows" aria-hidden="true" style="opacity:0.42;"></div>
+        <p class="section-kicker" id="inv-kicker">WITH BLESSINGS OF BOTH FAMILIES</p>
+        <h3 class="section-heading" id="inv-heading">A Joyful Beginning</h3>
+        <p class="section-lead" id="inv-message"></p>
+
+        <div class="parents-grid">
+          <div>
+            <strong id="inv-p1-full">Ananya Sharma</strong>
+            <span id="inv-p1-parents"></span>
+          </div>
+          <span class="name-amp" style="font-size:1.3rem;">&amp;</span>
+          <div>
+            <strong id="inv-p2-full">Vihaan Malhotra</strong>
+            <span id="inv-p2-parents"></span>
+          </div>
+        </div>
+
+        <p class="hosts-footer" id="inv-hosts-footer"></p>
+        <img class="lotus-divider lotus-breathe" src="assets/decor/lotus-divider.webp" alt="" aria-hidden="true" />
+      </div>
+    </section>
+
+    <!-- INTERACTIVE GOLD-VARQ SCRATCH DATE CARD -->
+    <section class="section-band section-band--alt reveal-on-scroll" id="sec-scratch">
+      <p class="section-kicker" id="scratch-kicker">A GOLDEN KEEPSAKE</p>
+      <h3 class="section-heading" id="scratch-heading">Reveal Our Date</h3>
+      <p class="section-lead" id="scratch-hint"></p>
+
+      <div class="scratch-shell">
+        <div class="scratch-underlay">
+          <span class="scratch-kicker" id="scratch-revealed-kicker">MARK YOUR CALENDAR</span>
+          <div class="scratch-date" id="scratch-revealed-date"></div>
+          <p class="scratch-detail" id="scratch-revealed-detail"></p>
+          <p class="scratch-note" id="scratch-revealed-note"></p>
+        </div>
+        <canvas class="scratch-canvas" id="scratch-canvas" aria-label="Scratch gold foil to reveal engagement date"></canvas>
+      </div>
+
+      <button class="btn btn--outline" id="scratch-reveal-btn" type="button">Reveal Date</button>
+    </section>
+
+    <!-- OUR STORY TIMELINE -->
+    <section class="section-band reveal-on-scroll" id="sec-story">
+      <p class="section-kicker" id="story-kicker">OUR STORY</p>
+      <h3 class="section-heading" id="story-heading">Little Moments, One Promise</h3>
+      <div class="story-timeline" id="story-timeline"></div>
+      <img class="lotus-divider" src="assets/decor/lotus-divider.webp" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- ORDER OF CELEBRATION -->
+    <section class="section-band section-band--alt reveal-on-scroll" id="sec-events">
+      <p class="section-kicker" id="events-kicker">ORDER OF CELEBRATION</p>
+      <h3 class="section-heading" id="events-heading">The Evening Unfolds</h3>
+      <div class="events-stack" id="events-stack"></div>
+    </section>
+
+    <!-- COUNTDOWN & SWAN POND -->
+    <section class="section-band reveal-on-scroll" id="sec-countdown">
+      <div class="swan-pond-stage">
+        <img class="swan-banner living-swan" src="assets/decor/swan-pond.webp" alt="" aria-hidden="true" />
+        <div class="water-shimmer swan-water-shimmer" aria-hidden="true"></div>
+      </div>
+      <p class="section-kicker" id="cd-kicker">COUNTING DOWN</p>
+      <h3 class="section-heading" id="cd-heading">Until We Celebrate</h3>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="cd-tile"><span class="cd-value" id="cd-days">00</span><span class="cd-label" id="cd-lbl-days">Days</span></div>
+        <div class="cd-tile"><span class="cd-value" id="cd-hours">00</span><span class="cd-label" id="cd-lbl-hours">Hours</span></div>
+        <div class="cd-tile"><span class="cd-value" id="cd-mins">00</span><span class="cd-label" id="cd-lbl-mins">Mins</span></div>
+        <div class="cd-tile"><span class="cd-value" id="cd-secs">00</span><span class="cd-label" id="cd-lbl-secs">Secs</span></div>
+      </div>
+      <p class="section-lead" id="cd-arrived" hidden></p>
+    </section>
+
+    <!-- DRESS CODE & SILK PALETTE -->
+    <section class="section-band section-band--alt reveal-on-scroll" id="sec-dress">
+      <p class="section-kicker" id="dress-kicker">DRESS CODE &amp; PALETTE</p>
+      <h3 class="section-heading" id="dress-heading">Soft Jewel &amp; Pastel Grace</h3>
+      <p class="section-lead" id="dress-note"></p>
+      <div class="swatch-row" id="swatch-row"></div>
+    </section>
+
+    <!-- VENUE SPOTLIGHT -->
+    <section class="section-band reveal-on-scroll" id="sec-venue">
+      <p class="section-kicker" id="venue-kicker">THE SETTING</p>
+      <h3 class="section-heading" id="venue-heading">The Oberoi Udaivilas</h3>
+      <div class="venue-card">
+        <div class="venue-art-frame">
+          <img class="venue-art living-kenburns" src="assets/decor/palace-garden.webp" alt="Venue palace garden illustration" />
+          <div class="water-shimmer" aria-hidden="true"></div>
+        </div>
+        <p class="venue-address" id="venue-address"></p>
+        <div class="venue-btn-row">
+          <a class="btn btn--emerald" id="venue-map-btn" href="#" target="_blank" rel="noopener noreferrer">Open Maps</a>
+          <button class="btn btn--outline" id="venue-copy-btn" type="button">Copy Address</button>
+          <a class="btn btn--outline" id="venue-phone-btn" href="#">Call Venue</a>
+        </div>
+        <p class="venue-note" id="venue-note"></p>
+      </div>
+    </section>
+
+    <!-- OPTIONAL GALLERY -->
+    <section class="section-band section-band--alt reveal-on-scroll" id="sec-gallery" hidden>
+      <p class="section-kicker" id="gallery-kicker">KEEPSAKES</p>
+      <h3 class="section-heading" id="gallery-heading">Captured Moments</h3>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- RSVP & INSTANT PASS -->
+    <section class="section-band section-band--alt reveal-on-scroll" id="sec-rsvp">
+      <p class="section-kicker" id="rsvp-kicker">KINDLY RESPOND</p>
+      <h3 class="section-heading" id="rsvp-heading">Will You Celebrate With Us?</h3>
+      <p class="section-lead" id="rsvp-subtitle"></p>
+
+      <div class="rsvp-card">
+        <form id="rsvp-form" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="rsvp-name">Your Full Name</label>
+            <input class="field-input" id="rsvp-name" name="name" type="text" placeholder="e.g. Meera &amp; Arjun Kapoor" required />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Attendance</span>
+            <div class="rsvp-radio-row">
+              <label class="rsvp-choice"><input type="radio" name="attending" value="Yes, joyfully attending" checked /> Joyfully Attending</label>
+              <label class="rsvp-choice"><input type="radio" name="attending" value="Sending warm wishes from afar" /> Sending Wishes</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rsvp-guests">Number of Guests</label>
+            <select class="field-select" id="rsvp-guests" name="guests"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rsvp-note">Note / Dietary Preference (Optional)</label>
+            <textarea class="field-textarea" id="rsvp-note" name="note" placeholder="Let us know if you need anything special..."></textarea>
+          </div>
+
+          <button class="btn btn--emerald" type="submit" style="width:100%;">Confirm RSVP</button>
+        </form>
+
+        <div class="rsvp-pass pass-sheen" id="rsvp-pass" hidden>
+          <span class="pass-badge" id="pass-title">Engagement Invitation Pass</span>
+          <h4 class="pass-name" id="pass-guest-name">Guest</h4>
+          <p class="pass-meta" id="pass-meta"></p>
+          <div class="pass-code" id="pass-code">#NS27-001</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+            <a class="btn btn--emerald" id="pass-wa-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>Send on WhatsApp</a>
+            <button class="btn btn--outline" id="pass-edit-btn" type="button">Edit Response</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLESSINGS & WISHES WALL -->
+    <section class="section-band reveal-on-scroll" id="sec-wishes">
+      <p class="section-kicker" id="wishes-kicker">BLESSINGS &amp; NOTES</p>
+      <h3 class="section-heading" id="wishes-heading">Leave a Little Love</h3>
+      <p class="section-lead" id="wishes-subtitle"></p>
+
+      <form class="rsvp-card" id="wish-form" style="margin-bottom: 16px;">
+        <div class="field-group">
+          <label class="field-label" for="wish-name">Your Name</label>
+          <input class="field-input" id="wish-name" type="text" placeholder="Your name" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="wish-message">Your Blessing</label>
+          <textarea class="field-textarea" id="wish-message" placeholder="Write your wishes for the couple..." required></textarea>
+        </div>
+        <button class="btn btn--crimson" type="submit" style="width:100%;">Post Blessing</button>
+      </form>
+
+      <div class="wishes-list" id="wishes-list"></div>
+    </section>
+
+    <!-- CLOSING KEEPSAKE -->
+    <footer class="closing-section reveal-on-scroll" id="sec-closing">
+      <img class="closing-rose-l living-bouquet" src="assets/decor/rose-bouquet.webp" alt="" aria-hidden="true" />
+      <img class="closing-rose-r living-sway-alt" src="assets/decor/rose-spray.webp" alt="" aria-hidden="true" />
+      <div class="monogram-wrap">
+        <div class="monogram-aura" aria-hidden="true"></div>
+        <img class="lotus-breathe" src="assets/decor/monogram-medallion.webp" alt="Floral monogram wreath" />
+        <span class="monogram-text" id="closing-monogram">A &amp; V</span>
+      </div>
+      <p class="section-kicker" id="closing-kicker">WITH ALL OUR LOVE</p>
+      <h3 class="section-heading" id="closing-heading">We Can’t Wait to See You</h3>
+      <p class="closing-poem" id="closing-poem"></p>
+      <p class="hero-kicker" id="closing-hashtag" style="margin-bottom:18px;"></p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+        <a class="btn btn--emerald" id="share-wa-btn" href="#" target="_blank" rel="noopener noreferrer">Share Invitation</a>
+        <button class="btn btn--outline" id="replay-cover-btn" type="button">Replay Cover</button>
+      </div>
+
+      <p class="closing-credit">
+        <a id="brand-credit-link" href="https://invitivals.com/" target="_blank" rel="noopener noreferrer">Designed by Invitivals</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- PERSISTENT FLOATING CONTROLS (Signature Audio Waveform + Menu/Scroll) -->
+  <div class="fab-left-bar" aria-label="Navigation controls">
+    <button class="fab-pill" id="scroll-toggle-btn" type="button" aria-pressed="false">Scroll</button>
+    <button class="fab-pill" id="menu-open-btn" type="button" aria-haspopup="dialog">Menu</button>
+  </div>
+
+  <button class="fab-audio" id="audio-toggle-btn" type="button" aria-label="Toggle music" aria-pressed="false">
+    <span class="audio-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+  </button>
+
+  <!-- EVENT DETAIL FOLIO MODAL -->
+  <div class="modal-backdrop" id="event-modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-sheet">
+      <button class="modal-close" id="event-modal-close" type="button" aria-label="Close modal">&times;</button>
+      <p class="section-kicker" id="modal-ev-date"></p>
+      <h3 class="section-heading" id="modal-ev-name" style="margin-bottom:4px;"></h3>
+      <p style="margin:0 0 12px;font-style:italic;color:var(--crimson);" id="modal-ev-time"></p>
+      <img src="assets/decor/lotus-divider.webp" alt="" style="width:120px;margin:0 auto 14px;display:block;" aria-hidden="true" />
+      <p style="margin:0 0 12px;font-size:1.02rem;line-height:1.58;color:var(--ink-soft);" id="modal-ev-desc"></p>
+      <p style="margin:0 0 6px;font-size:0.94rem;"><strong>Venue:</strong> <span id="modal-ev-venue"></span></p>
+      <p style="margin:0 0 18px;font-size:0.94rem;"><strong>Attire:</strong> <span id="modal-ev-attire"></span></p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+        <a class="btn btn--emerald" id="modal-ev-gcal" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+        <button class="btn btn--outline" id="modal-ev-ics" type="button">Download .ics</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION MENU DRAWER -->
+  <div class="modal-backdrop" id="menu-modal" role="dialog" aria-modal="true" aria-label="Invitation menu" hidden>
+    <div class="modal-sheet">
+      <button class="modal-close" id="menu-modal-close" type="button" aria-label="Close menu">&times;</button>
+      <p class="section-kicker">QUICK NAVIGATION</p>
+      <h3 class="section-heading" style="margin-bottom:6px;" id="menu-couple-title">Ananya &amp; Vihaan</h3>
+      <div class="drawer-links" id="drawer-links"></div>
+      <button class="btn btn--outline" id="motion-toggle-btn" type="button" style="width:100%;">Ambient Petals &amp; Motion: On</button>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="invitation-config.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="scripts/cinema-fx.js"></script>
+  <script src="scripts/audio.js"></script>
+  <script src="scripts/calendar.js"></script>
+  <script src="scripts/scratch-foil.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

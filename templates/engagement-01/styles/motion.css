@@ -1,0 +1,505 @@
+/* ==========================================================================
+   NOOR-E-SAGAI — Living Cinema & Real Video-Feel Motion Layer
+   Continuous breeze sway, Ken Burns camera drift, shimmering water ripples,
+   dappled sunlight shadow drift, metallic foil sheens, and 3D portal zoom!
+   ========================================================================== */
+
+/* Full-viewport live canvas: golden sunbeams, bokeh, dust motes & bursts */
+.cinema-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 64; /* Renders above cover & page so bursts explode over the pearl! */
+}
+
+/* Golden Portal Light Flash during 2.8s zoom-through entrance */
+.portal-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 250, 232, 0.96) 0%,
+    rgba(248, 222, 168, 0.72) 42%,
+    rgba(255, 244, 226, 0) 78%
+  );
+  will-change: opacity, transform;
+}
+
+/* Optional native MP4/WebM entrance video layer */
+.cover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.cover-video.is-playing {
+  opacity: 1;
+}
+
+/* Pause ALL living animations cleanly via in-app toggle */
+body.motion-paused .living-sway,
+body.motion-paused .living-sway-alt,
+body.motion-paused .living-bouquet,
+body.motion-paused .living-kenburns,
+body.motion-paused .living-peacock-l,
+body.motion-paused .living-peacock-r,
+body.motion-paused .living-swan,
+body.motion-paused .water-shimmer,
+body.motion-paused .hero-sunray,
+body.motion-paused .dappled-shadows,
+body.motion-paused .medallion-sheen,
+body.motion-paused .ruby-pulse,
+body.motion-paused .monogram-aura,
+body.motion-paused .swatch-dot::after,
+body.motion-paused .pass-sheen::after,
+body.motion-paused .event-card::after,
+body.motion-paused .scratch-shell::after,
+body.motion-paused .lotus-breathe,
+body.motion-paused .petal,
+body.motion-paused .butterfly,
+body.motion-paused .pearl-dangle,
+body.motion-paused .audio-bars span {
+  animation-play-state: paused !important;
+}
+
+body.motion-paused .cinema-canvas {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   1. COVER STAGE: Living Breeze, Dappled Shadows & Golden Portal Core
+   -------------------------------------------------------------------------- */
+.cover-stage {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.cover-portal-camera {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 24px 118px;
+  transform-origin: 50% 48%;
+  will-change: transform, opacity;
+}
+
+/* Glowing sunlit golden portal hidden right behind the splitting medallion */
+.medallion-portal-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 82%;
+  height: 82%;
+  transform: translate(-50%, -50%) scale(0.75);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffdf4 0%,
+    #f9dfa2 34%,
+    rgba(244, 198, 128, 0.52) 64%,
+    rgba(244, 198, 128, 0) 80%
+  );
+  box-shadow: 0 0 70px rgba(242, 200, 118, 0.65);
+  opacity: 0.35;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Animated dappled courtyard leaf shadows drifting gently across paper */
+.dappled-shadows {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 160px 68px at 16% 24%, rgba(164, 122, 112, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 130px 56px at 8% 42%, rgba(164, 122, 112, 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 150px 62px at 84% 20%, rgba(164, 122, 112, 0.11) 0%, transparent 70%),
+    radial-gradient(ellipse 175px 70px at 88% 72%, rgba(164, 122, 112, 0.11) 0%, transparent 72%);
+  animation: shadowDrift 11s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes shadowDrift {
+  0%   { transform: rotate(-16deg) translate3d(-16px, -10px, 0) scale(1); }
+  50%  { transform: rotate(-13deg) translate3d(18px, 8px, 0) scale(1.04); }
+  100% { transform: rotate(-18deg) translate3d(-8px, 16px, 0) scale(1.01); }
+}
+
+/* Sweeping metallic gold light sheen over the kundan medallion */
+.medallion-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.medallion-sheen::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -90%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 248, 224, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  animation: foilSweep 5.2s ease-in-out infinite;
+}
+
+@keyframes foilSweep {
+  0%, 38% { left: -90%; opacity: 0; }
+  48%     { opacity: 1; }
+  78%, 100% { left: 155%; opacity: 0; }
+}
+
+/* Gentle ruby jewel heartbeat glow */
+.ruby-pulse {
+  transform-origin: center;
+  animation: rubyBeat 2.8s ease-in-out infinite;
+}
+@keyframes rubyBeat {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 195, 120, 0.35)); }
+  50%      { filter: drop-shadow(0 0 11px rgba(255, 210, 130, 0.85)); }
+}
+
+/* --------------------------------------------------------------------------
+   2. LIVING BOTANICALS, TREES, CANOPY & BOUQUETS (Continuous Breeze Physics)
+   -------------------------------------------------------------------------- */
+.living-sway {
+  transform-origin: top center;
+  animation: canopyBreeze 6.8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes canopyBreeze {
+  0%   { transform: translate3d(-4px, 0, 0) skewX(-1.4deg) rotate(-0.6deg); }
+  50%  { transform: translate3d(5px, 3px, 0) skewX(1.2deg) rotate(0.7deg); }
+  100% { transform: translate3d(-2px, 1px, 0) skewX(-0.9deg) rotate(-0.3deg); }
+}
+
+.living-sway-alt {
+  transform-origin: top right;
+  animation: sprayBreeze 7.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes sprayBreeze {
+  0%   { transform: rotate(148deg) translate3d(0, 0, 0); }
+  100% { transform: rotate(155deg) translate3d(5px, -4px, 0); }
+}
+
+.living-bouquet {
+  transform-origin: 18% 88%;
+  animation: bouquetSway 7.8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes bouquetSway {
+  0%   { transform: rotate(-1.6deg) scale(1); }
+  50%  { transform: rotate(1.4deg) scale(1.02); }
+  100% { transform: rotate(-0.6deg) scale(1.01); }
+}
+
+/* Living Hero Palace Camera Drift (Real Cinema Ken Burns!) */
+.hero-palace-clip {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+}
+
+.living-kenburns {
+  transform-origin: 50% 62%;
+  animation: kenBurnsPalace 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes kenBurnsPalace {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  50%  { transform: scale(1.065) translate3d(-6px, -4px, 0); }
+  100% { transform: scale(1.04) translate3d(6px, -8px, 0); }
+}
+
+/* Moving golden-hour sun ray slicing across the scalloped hero arch */
+.hero-sunray {
+  position: absolute;
+  top: -12%;
+  left: -45%;
+  width: 65%;
+  height: 120%;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 244, 210, 0) 0%,
+    rgba(255, 238, 192, 0.28) 50%,
+    rgba(255, 244, 210, 0) 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 3;
+  animation: raySweep 12s ease-in-out infinite alternate;
+}
+@keyframes raySweep {
+  0%   { transform: translateX(0) skewX(-18deg); opacity: 0.55; }
+  50%  { transform: translateX(135%) skewX(-14deg); opacity: 0.85; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0.45; }
+}
+
+/* Animated water caustic shimmer gliding over the Palace Lotus Pond & Swan Pond */
+.water-shimmer {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 132px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 248, 224, 0) 0px,
+      rgba(255, 248, 224, 0.28) 18px,
+      rgba(255, 248, 224, 0) 36px
+    );
+  filter: blur(2px);
+  opacity: 0.65;
+  animation: waterRipples 4.6s linear infinite;
+}
+
+.swan-pond-stage {
+  position: relative;
+  display: inline-block;
+  width: min(92%, 340px);
+  margin: 0 auto 12px;
+}
+
+.living-swan {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  animation: swanGlide 5.6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes swanGlide {
+  0%   { transform: translate3d(-4px, 0px, 0) rotate(-0.6deg); }
+  50%  { transform: translate3d(3px, -5px, 0) rotate(0.5deg); }
+  100% { transform: translate3d(5px, 1px, 0) rotate(-0.3deg); }
+}
+
+.swan-water-shimmer {
+  bottom: 10px;
+  left: 10%;
+  right: 10%;
+  height: 28px;
+}
+
+@keyframes waterRipples {
+  0%   { background-position-x: 0px; opacity: 0.45; }
+  50%  { opacity: 0.78; }
+  100% { background-position-x: 108px; opacity: 0.45; }
+}
+
+/* Living Twin Peacocks subtle regal breathing & feather sway */
+.living-peacock-l {
+  transform-origin: 50% 95%;
+  animation: peacockBreathL 4.4s ease-in-out infinite alternate;
+}
+.living-peacock-r {
+  transform-origin: 50% 95%;
+  animation: peacockBreathR 4.8s ease-in-out infinite alternate;
+}
+@keyframes peacockBreathL {
+  0%   { transform: rotate(-1.2deg) translateY(0); }
+  100% { transform: rotate(1.6deg) translateY(-4px); }
+}
+@keyframes peacockBreathR {
+  0%   { transform: rotate(1.2deg) translateY(0); }
+  100% { transform: rotate(-1.6deg) translateY(-4px); }
+}
+
+/* Living Lotus Divider subtle bloom */
+.lotus-breathe {
+  animation: lotusBloom 6s ease-in-out infinite alternate;
+}
+@keyframes lotusBloom {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+/* --------------------------------------------------------------------------
+   3. SECTION LUXURY MICRO-LIFE (Sheens, Pulses, Scroll-Drawn Timeline, Aura)
+   -------------------------------------------------------------------------- */
+.scratch-shell {
+  position: relative;
+}
+.scratch-shell::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -80%;
+  width: 48%;
+  height: 120%;
+  background: linear-gradient(108deg, transparent 0%, rgba(255, 252, 236, 0.34) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 4;
+  animation: foilSweep 4.8s ease-in-out infinite;
+}
+
+.event-card {
+  overflow: hidden;
+}
+.event-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(229, 203, 148, 0.16) 50%, transparent 70%);
+  transform: translateX(-110%);
+  pointer-events: none;
+  animation: cardShimmer 7.5s ease-in-out infinite;
+}
+.event-card:nth-child(2)::after { animation-delay: 2.2s; }
+.event-card:nth-child(3)::after { animation-delay: 4.4s; }
+
+@keyframes cardShimmer {
+  0%, 55%  { transform: translateX(-110%); }
+  85%, 100% { transform: translateX(110%); }
+}
+
+/* Scroll-drawn golden thread inside Our Story */
+.story-timeline::before {
+  transform-origin: top center;
+  transform: scaleY(var(--timeline-progress, 1));
+  transition: transform 0.25s linear;
+}
+
+/* Countdown gentle tick pulse */
+.cd-value.is-ticking {
+  animation: tickPop 0.38s var(--ease-luxury);
+}
+@keyframes tickPop {
+  0%   { transform: scale(1.18); color: var(--crimson); }
+  100% { transform: scale(1); color: var(--emerald); }
+}
+
+/* Silk dress code swatch sheen */
+.swatch-dot {
+  position: relative;
+  overflow: hidden;
+}
+.swatch-dot::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -90%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: foilSweep 5.8s ease-in-out infinite;
+}
+.swatch-item:nth-child(2) .swatch-dot::after { animation-delay: 0.7s; }
+.swatch-item:nth-child(3) .swatch-dot::after { animation-delay: 1.4s; }
+.swatch-item:nth-child(4) .swatch-dot::after { animation-delay: 2.1s; }
+.swatch-item:nth-child(5) .swatch-dot::after { animation-delay: 2.8s; }
+
+/* Venue clipped Ken Burns motion */
+.venue-art-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.venue-art-frame .venue-art {
+  display: block;
+  margin-bottom: 0;
+  border-radius: 0;
+}
+.venue-art-frame .water-shimmer {
+  bottom: 6px;
+  height: 24px;
+  left: 12%;
+  right: 12%;
+}
+
+/* RSVP Pass foil gleam */
+.pass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.pass-sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -90%;
+  width: 48%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent, rgba(229, 203, 148, 0.35), transparent);
+  animation: foilSweep 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Closing monogram golden halo */
+.monogram-aura {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 203, 148, 0.36) 0%, rgba(229, 203, 148, 0) 68%);
+  animation: auraRotate 10s linear infinite, lotusBloom 4.5s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+.monogram-wrap img,
+.monogram-wrap .monogram-text {
+  position: relative;
+  z-index: 1;
+}
+.monogram-wrap .monogram-text {
+  position: absolute;
+  z-index: 2;
+}
+@keyframes auraRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Floating corner rose accents on closing section */
+.closing-rose-l,
+.closing-rose-r {
+  position: absolute;
+  width: 140px;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.72;
+}
+.closing-rose-l {
+  bottom: 24px;
+  left: -34px;
+}
+.closing-rose-r {
+  top: 12px;
+  right: -34px;
+}
+
+/* Keep scroll-reveal instant enough to never leave blank gaps */
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

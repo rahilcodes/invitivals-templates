@@ -1,0 +1,54 @@
+/* ==========================================================================
+   NOOR-E-SAGAI — Design Tokens
+   Palette inspired by @everafter.ecards:
+   Handmade blush-ivory paper, antique Jaipur gold, peacock emerald & ruby rose
+   ========================================================================== */
+:root {
+  /* Paper & Ivory Surfaces */
+  --paper-ivory: #fbf4ef;
+  --paper-blush: #f6e7df;
+  --paper-warm: #f2dfd5;
+  --card-white: rgba(255, 251, 248, 0.9);
+  --card-solid: #fffbf8;
+
+  /* Rich Jewel Accents */
+  --emerald: #164e3c;
+  --emerald-deep: #0f382b;
+  --emerald-soft: rgba(22, 78, 60, 0.12);
+  --crimson: #8f2d3f;
+  --crimson-soft: #b85b6a;
+  --rose-dust: #d9a1a4;
+  --rose-petal: #eecbd0;
+
+  /* Antique Gold & Pearl */
+  --gold: #b88b43;
+  --gold-light: #e5cb94;
+  --gold-deep: #8c6427;
+  --gold-hairline: rgba(184, 139, 67, 0.34);
+  --pearl-glow: #fffdfb;
+
+  /* Typography Colors */
+  --ink: #24312d;
+  --ink-navy: #1f2b42;
+  --ink-soft: #594e4c;
+  --ink-muted: #7d6d68;
+
+  /* Font Families (100% local WOFF2) */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
+  --font-display: "Cinzel", "Marcellus", Georgia, serif;
+  --font-sans: "Jost", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-deva: "Gotu", "Amita", serif;
+
+  /* Layout & Shadows */
+  --card-max-w: 440px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 18px 48px rgba(45, 31, 28, 0.1);
+  --shadow-soft: 0 8px 24px rgba(45, 31, 28, 0.07);
+  --shadow-pearl: 0 8px 18px rgba(56, 36, 30, 0.25), inset -3px -4px 8px rgba(173, 146, 132, 0.38);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-split: cubic-bezier(0.65, 0, 0.15, 1);
+}
